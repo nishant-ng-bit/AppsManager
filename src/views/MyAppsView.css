@@ -103,3 +103,82 @@ button.entry {
   background: none;
   color: var(--text-secondary);
 }
+.my-apps .entry-open,
+.app-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22% 21% 12%;
+  gap: 0;
+  padding-right: 0;
+}
+.my-apps .entry-open {
+  padding-left: 49px;
+  position: relative;
+}
+.my-apps .app-icon-wrapper,
+.my-apps .app-icon-fallback {
+  position: absolute;
+  left: 0;
+}
+.my-apps .entry {
+  min-height: 64px;
+}
+.my-apps .entry-open .entry-value {
+  max-width: none;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.app-heading,
+.app-columns span {
+  min-width: 0;
+}
+.app-heading {
+  display: grid;
+  padding-right: 12px;
+}
+.app-heading small {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.app-source,
+.app-activity {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  padding-right: 6px;
+}
+.source-dot {
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+}
+.app-columns {
+  padding: 10px 92px 10px 68px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--surface-hover);
+  border-bottom: 1px solid var(--border);
+}
+.app-columns span:last-child {
+  text-align: right;
+}
+.my-apps .btn.has-update {
+  color: var(--link);
+  background: var(--accent-quiet);
+}
+.my-apps .view-header a {
+  text-decoration: none;
+}
+@media (max-width: 975px) {
+  .my-apps .entry-open,
+  .app-columns {
+    grid-template-columns: minmax(0, 1fr) 28% 19%;
+  }
+  .my-apps .app-activity {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  .app-columns {
+    padding-inline: 61px 82px;
+  }
+}

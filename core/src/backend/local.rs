@@ -163,12 +163,17 @@ pub(super) fn list_in(home: &Path) -> Result<Vec<Item>> {
     let mut images = BTreeMap::new();
     let mut items = vec![];
     let user = home.join(".local/share/applications");
-    for dir in [
+    let mut directories = vec![
         user.clone(),
         PathBuf::from("/usr/local/share/applications"),
-        home.join(".local/share/flatpak/exports/share/applications"),
-        PathBuf::from("/var/lib/flatpak/exports/share/applications"),
-    ] {
+    ];
+    // Flatpak lists both scopes with distinct refs. Keep the launcher fallback
+    // for machines without the CLI, and avoid adding the same app twice.
+    if !crate::cmd::have("flatpak") {
+        directories.push(home.join(".local/share/flatpak/exports/share/applications"));
+        directories.push(PathBuf::from("/var/lib/flatpak/exports/share/applications"));
+    }
+    for dir in directories {
         let Ok(files) = fs::read_dir(&dir) else {
             continue;
         };

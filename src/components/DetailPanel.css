@@ -189,3 +189,56 @@ dialog::backdrop {
 .pop .sheet-body > code {
   display: block;
 }
+.relations {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.relations h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.relations .segmented {
+  justify-self: start;
+}
+.relations p,
+.relations small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.relation-list {
+  max-height: 194px;
+  overflow-y: auto;
+}
+.relation-list button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 7px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  font: 13px var(--font-mono);
+  color: var(--link);
+  cursor: pointer;
+}
+.relation-list button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.relation-list button:disabled {
+  color: var(--text-secondary);
+  cursor: default;
+}
+.relation-list button:focus-visible {
+  outline-offset: -2px;
+}
+.relation-list small {
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+}
+.package-back svg {
+  transform: rotate(180deg);
+}

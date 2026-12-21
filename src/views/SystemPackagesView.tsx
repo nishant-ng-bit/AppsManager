@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import type { Item, SafetyTier } from "../lib/types";
 import { formatBytes, formatCount } from "../lib/format";
 import { TierChip } from "../components/TierChip";
@@ -48,6 +48,10 @@ export function SystemPackagesView({ items, selectedId, onSelect }: Props) {
   }, [items, query, group, tier, backend]);
 
   const { ref, onScroll, window } = useVirtualList(filtered.length, ROW_HEIGHT);
+  useLayoutEffect(() => {
+    if (ref.current) ref.current.scrollTop = 0;
+    onScroll();
+  }, [query, group, tier, backend, ref, onScroll]);
   const visible = filtered.slice(window.start, window.end);
   const totalSize = useMemo(
     () => filtered.reduce((sum, i) => sum + (i.size_bytes ?? 0), 0),

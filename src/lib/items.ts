@@ -82,6 +82,10 @@ export function display(i: Item) {
   return (i.display_name || i.name).replace(/\s*\(AppImage\)$/i, "");
 }
 export function source(i: Item) {
+  if (i.backend === "flatpak") {
+    const scope = i.id.slice("flatpak:".length).split("/")[0];
+    return scope ? "Flatpak · " + scope : "Flatpak";
+  }
   if (portable(i)) return "AppImage";
   if (shortcut(i))
     return i.safety.headline === "Broken shortcut"
@@ -151,6 +155,8 @@ export function explanation(i: Item) {
         return "Ubuntu couldn’t load this service.";
     }
   }
+  if (i.backend === "flatpak")
+    return "Read only. Use your Flatpak software center to update or remove this app.";
   if (locked(i)) {
     if (i.backend === "systemd")
       return i.safety.headline === "Masked"

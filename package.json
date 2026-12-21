@@ -1,7 +1,7 @@
 {
   "name": "appsmanager",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "app": "tauri dev",
-    "app:build": "tauri build"
+    "app:build": "tauri build",
+    "build:demo": "vite build --mode demo --outDir demo-dist && node scripts/demo.mjs --public-demo",
+    "test:ui": "node scripts/screenshots.mjs demo-dist/fixture.json"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.1.1",
@@ -21,6 +23,7 @@
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "1.61.1",
     "typescript": "~5.7.2",
     "vite": "^6.1.0"
   }

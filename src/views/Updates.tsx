@@ -8,7 +8,7 @@ import {
 } from "../lib/items";
 import { AppIcon } from "../components/AppIcon";
 import { useState } from "react";
-import { refreshSources } from "../lib/api";
+import { IN_APP, refreshSources } from "../lib/api";
 import { Dialog, Icon } from "../components/Controls";
 import "./Updates.css";
 export function Updates({
@@ -57,7 +57,7 @@ export function Updates({
     const i = byId.get(u.item_id);
     if (!i) return null;
     const label = display(i);
-    const allowed = canUpdate(i, u);
+    const allowed = IN_APP && canUpdate(i, u);
     return (
       <button
         key={i.id}
@@ -77,14 +77,16 @@ export function Updates({
     <div className="view">
       <header className="view-header">
         <h1 className="view-title">Updates</h1>
-        <button
-          className="btn"
-          disabled={scanning || updates === null}
-          onClick={() => setConfirm(true)}
-        >
-          <Icon name="refresh" />
-          {scanning ? "Checking…" : "Check online"}
-        </button>
+        {IN_APP && (
+          <button
+            className="btn"
+            disabled={scanning || updates === null}
+            onClick={() => setConfirm(true)}
+          >
+            <Icon name="refresh" />
+            {scanning ? "Checking…" : "Check online"}
+          </button>
+        )}
       </header>
       {confirm && (
         <Dialog busy={checking} label="Check online" close={close}>
@@ -137,21 +139,26 @@ export function Updates({
             )}
           </>
         )}
-        <h2 className="group-label">Update from a file</h2>
-        <div className="inventory">
-          {images.map((i) => (
-            <button key={i.id} className="entry" onClick={() => install(i)}>
-              <AppIcon name={display(i)} icon={i.icon} size={32} />
-              <span className="entry-title truncate">{display(i)}</span>
-              <span className="tag">AppImage</span>
-              <span className="action-link">Choose file</span>
-            </button>
-          ))}
-          <button className="entry" onClick={() => install()}>
-            <Icon name="plus" />
-            <span>Choose a .deb or AppImage</span>
-          </button>
-        </div>
+        {IN_APP && (
+          <>
+            {" "}
+            <h2 className="group-label">Update from a file</h2>
+            <div className="inventory">
+              {images.map((i) => (
+                <button key={i.id} className="entry" onClick={() => install(i)}>
+                  <AppIcon name={display(i)} icon={i.icon} size={32} />
+                  <span className="entry-title truncate">{display(i)}</span>
+                  <span className="tag">AppImage</span>
+                  <span className="action-link">Choose file</span>
+                </button>
+              ))}
+              <button className="entry" onClick={() => install()}>
+                <Icon name="plus" />
+                <span>Choose a .deb or AppImage</span>
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

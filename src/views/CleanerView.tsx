@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { CleanerSummary } from "../lib/types";
+import { Dialog } from "../components/Controls";
 import * as api from "../lib/api";
 import { formatBytes } from "../lib/format";
 import "./CleanerView.css";
@@ -97,7 +98,7 @@ export function CleanerView({ onRefreshed }: Props) {
       </header>
 
       {pending && (
-        <div className="sheet-backdrop" role="dialog">
+        <Dialog label="Confirm cleanup" close={() => setPending(null)}>
           <div className="sheet">
             <header className="sheet-header">
               <h2>Clear {pending.title}?</h2>
@@ -123,7 +124,7 @@ export function CleanerView({ onRefreshed }: Props) {
               </button>
             </footer>
           </div>
-        </div>
+        </Dialog>
       )}
       {statusMessage && (
         <div className="banner banner-cleaner" role="status">
@@ -146,7 +147,9 @@ export function CleanerView({ onRefreshed }: Props) {
           <button
             type="button"
             className="btn btn-primary cleaner-hero-btn"
-            disabled={totalSafeBytes === 0 || cleaningId !== null}
+            disabled={
+              !api.IN_APP || totalSafeBytes === 0 || cleaningId !== null
+            }
             onClick={() =>
               setPending({ id: "all", title: "all listed caches" })
             }
@@ -167,6 +170,7 @@ export function CleanerView({ onRefreshed }: Props) {
                   </span>
                 </div>
 
+                <p className="secondary">{cat.description}</p>
                 {cat.requires_root && (
                   <span className="cleaner-card-perm tertiary">
                     Needs administrator approval
@@ -176,7 +180,12 @@ export function CleanerView({ onRefreshed }: Props) {
               <button
                 type="button"
                 className="btn btn-quiet"
-                disabled={cat.size_bytes === 0 || cleaningId !== null}
+                disabled={
+                  !api.IN_APP ||
+                  !cat.safe_to_clean ||
+                  cat.size_bytes === 0 ||
+                  cleaningId !== null
+                }
                 onClick={() => setPending(cat)}
               >
                 {cleaningId === cat.id

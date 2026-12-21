@@ -1,23 +1,74 @@
 name: AppsManager checks
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+
 jobs:
-  test:
+  interface:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Build the desktop UI without the developer inventory
+        run: |
+          npm run demo
+          printf 'private-canary' > public/fixture.json
+          npm run build
+          test ! -e dist/fixture.json
+          npm run build:demo
+          if grep -r -F 'private-canary' dist demo-dist; then exit 1; fi
+      - name: Test the demo and desktop controls with local sample data
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+        run: npm run test:ui
+
+  ubuntu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev desktop-file-utils pkexec
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev desktop-file-utils pkexec dpkg-dev flatpak xvfb xauth xdotool dbus-x11
       - run: npm ci
-      - run: npm run demo
       - run: npm run build
-      - name: Check that the local inventory stays out of the build
-        run: test ! -e dist/fixture.json
-      - run: cargo test --locked --workspace
+      - name: Verify Flatpak CLI compatibility
+        run: flatpak list --app --columns=application,arch,branch,origin,version,runtime,size,name,installation
+      - run: cargo test --locked --workspace --release
+      - run: cargo build --locked --release -p appsmanager --features custom-protocol
+      - name: Assemble and validate the Ubuntu package
+        run: |
+          ./scripts/package-deb.sh
+          sudo apt-get install -y ./package/*.deb
+          /usr/bin/appsmanager --version
+      - name: Open the packaged app on a virtual desktop
+        run: |
+          xvfb-run -a dbus-run-session -- bash -eu -c '
+            /usr/bin/appsmanager &
+            app=$!
+            trap "kill $app || true" EXIT
+            timeout 35 xdotool search --sync --onlyvisible --name "^AppsManager$"
+            sleep 5
+            kill -0 "$app"
+            pgrep -u "$(id -u)" -f "/WebKitWebProcess"
+          '
+      - uses: actions/upload-artifact@v7
+        with:
+          name: appsmanager-ubuntu-amd64
+          path: |
+            package/*.deb
+            package/SHA256SUMS
+          if-no-files-found: error

@@ -6,6 +6,8 @@ import type {
   Action,
   ActionOutcome,
   BackendStatus,
+  CleanerSummary,
+  DevRuntimeInfo,
   OutputLine,
   PreparedPlan,
   RemovalOptions,
@@ -25,23 +27,34 @@ import type {
  * Anything that changes the system has no fallback and reports plainly that it needs the real
  * app — a stub that pretended to succeed would be far worse than an error.
  */
-const IN_APP = "__TAURI_INTERNALS__" in window;
+export const IN_APP =
+  import.meta.env.MODE !== "demo" && "__TAURI_INTERNALS__" in window;
 
 const needsApp = (what: string) =>
   Promise.reject(
     new Error(`${what} needs the real application, not the browser preview.`),
   );
 
-let fixture: Promise<Scan> | null = null;
+type PreviewScan = Scan & {
+  updates?: Update[];
+  runtimes?: DevRuntimeInfo[];
+  cleaner?: CleanerSummary;
+};
+let fixture: Promise<PreviewScan> | null = null;
 
-function loadFixture(): Promise<Scan> {
+function loadFixture(): Promise<PreviewScan> {
   if (!fixture) {
-    fixture = fetch("/fixture.json")
+    fixture = fetch("./fixture.json")
       .then((response) => {
-        if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
-          throw new Error("Preview data missing. Run npm run demo, then select Scan now.");
+        if (
+          !response.ok ||
+          !response.headers.get("content-type")?.includes("application/json")
+        ) {
+          throw new Error(
+            "Preview data missing. Run npm run demo, then reload the page.",
+          );
         }
-        return response.json() as Promise<Scan>;
+        return response.json() as Promise<PreviewScan>;
       })
       .catch((error) => {
         fixture = null;
@@ -61,7 +74,7 @@ export const cachedScan = () =>
 export const updates = () =>
   IN_APP
     ? invoke<[Update[], string[]]>("updates")
-    : Promise.resolve<[Update[], string[]]>([[], []]);
+    : loadFixture().then<[Update[], string[]]>((s) => [s.updates ?? [], []]);
 
 /** The removal choices for an item, before anything is simulated. */
 export const removalOptions = (itemId: string) =>
@@ -119,25 +132,25 @@ export const backendStatus = () =>
 export const getDevRuntimes = () =>
   IN_APP
     ? invoke<import("./types").DevRuntimeInfo[]>("get_dev_runtimes")
-    : Promise.resolve<import("./types").DevRuntimeInfo[]>([]);
+    : loadFixture().then((s) => s.runtimes ?? []);
 
 /** Get safe storage cleaner categories and reclaimable sizes */
 export const getCleanerSummary = () =>
   IN_APP
     ? invoke<import("./types").CleanerSummary>("get_cleaner_summary")
-    : Promise.resolve<import("./types").CleanerSummary>({
-        categories: [],
-        total_safe_bytes: 0,
-      });
+    : loadFixture().then(
+        (s) =>
+          s.cleaner ?? {
+            categories: [],
+            total_safe_bytes: 0,
+          },
+      );
 
 /** Execute a quick clean category */
 export const executeQuickClean = (categoryId: string) =>
   IN_APP
     ? invoke<ActionOutcome>("execute_quick_clean", { categoryId })
     : needsApp("Running cleaner");
-
-export const rebuild = () =>
-  IN_APP ? invoke<void>("rebuild") : needsApp("Updating AppsManager");
 
 export interface InstallPreview {
   name: string;

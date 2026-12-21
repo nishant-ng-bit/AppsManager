@@ -219,3 +219,161 @@ summary {
     padding-bottom: 12px;
   }
 }
+
+/* The public preview is also usable below the desktop window's minimum size. */
+@media (max-width: 799px) {
+  :root[data-theme] {
+    --s-8: 14px;
+    --row-cols: minmax(0, 1fr) 92px 66px;
+  }
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 10px 0 6px;
+    gap: 6px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-brand {
+    padding-inline: 14px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  .sidebar-mark {
+    width: 25px;
+    height: 25px;
+    padding: 5px;
+  }
+  .sidebar .demo-tag {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    margin: 0;
+    padding: 4px 8px;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-inline: 8px;
+  }
+  .sidebar-nav li {
+    flex: none;
+  }
+  .sidebar-item {
+    height: 37px;
+    font-size: 13px;
+  }
+  .nav-label,
+  .build {
+    display: none;
+  }
+  .view-header {
+    padding-block: 13px;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .view-title {
+    font-size: 21px;
+    gap: 7px;
+  }
+  .view-header .btn {
+    padding-inline: 10px;
+  }
+  .filters {
+    gap: 6px;
+    padding-bottom: 12px;
+  }
+  .filters .lookup,
+  .filters > .search {
+    flex: 1 0 100%;
+  }
+  .filters .select {
+    flex: 1;
+    min-width: 0;
+  }
+  .app-storage {
+    margin-bottom: 12px;
+    padding: 10px 13px;
+  }
+  .storage-heading {
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .storage-heading strong {
+    font-size: 18px;
+  }
+  .storage-bar {
+    margin-block: 9px 4px;
+  }
+  .storage-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .storage-legend button {
+    text-align: left;
+  }
+  .app-columns {
+    display: none;
+  }
+  .my-apps .entry-open {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-left: 43px;
+  }
+  .my-apps .app-source {
+    display: none;
+  }
+  .my-apps .entry .btn:last-child {
+    display: none;
+  }
+  .my-apps .entry {
+    padding-right: 5px;
+  }
+  .app-heading .entry-title {
+    min-width: 0;
+  }
+  .app-heading small::before {
+    content: attr(data-source);
+  }
+  .table-head span:nth-child(2),
+  .row-version {
+    display: none;
+  }
+  .table-head,
+  .row {
+    gap: 6px;
+  }
+  .table-scroll {
+    padding-inline: 5px;
+  }
+  .row {
+    padding-inline: 8px;
+  }
+  .tabs {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    font-size: 13px;
+  }
+}
+@media (max-height: 570px) and (max-width: 799px) {
+  .sidebar-brand,
+  .sidebar .demo-tag,
+  .storage-heading,
+  .storage-bar {
+    display: none;
+  }
+  .app-storage {
+    padding-block: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

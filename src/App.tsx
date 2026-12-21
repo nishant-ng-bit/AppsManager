@@ -23,7 +23,7 @@ export function App() {
   const [notice, setNotice] = useState("");
   const [updateError, setUpdateError] = useState("");
   const [interval, setIntervalMinutes] = useState(() =>
-    Number(localStorage.getItem("scanMinutes") ?? 5),
+    api.IN_APP ? Number(localStorage.getItem("scanMinutes") ?? 5) : 0,
   );
   const lock = useRef(false);
   const generation = useRef(0);
@@ -37,6 +37,7 @@ export function App() {
     try {
       const result = await api.scan();
       setScan(result);
+      setUpdates(null);
       setUpdateError("");
       void api
         .updates()
@@ -74,9 +75,11 @@ export function App() {
         e.preventDefault();
         void refresh();
       }
-      if (e.key === "f" && !document.querySelector("dialog[open]")) {
+      if (e.key === "f") {
         const input = document.querySelector<HTMLInputElement>(
-          'input[type="search"]',
+          document.querySelector("dialog[open]")
+            ? 'dialog[open] input[type="search"]'
+            : 'input[type="search"]',
         );
         if (input) {
           e.preventDefault();
@@ -122,43 +125,53 @@ export function App() {
         view={view}
         onView={setView}
         count={updates?.length ?? 0}
-        busy={scanning}
         scanControls={
-          <div className="scan-controls">
-            <button
-              className="btn"
-              disabled={scanning}
-              title={
-                scan
-                  ? "Last scan " +
-                    new Date(scan.scanned_at * 1000).toLocaleTimeString() +
-                    " · Ctrl+R"
-                  : "Ctrl+R"
-              }
-              onClick={refresh}
-            >
-              <Icon name="refresh" />
-              {scanning ? "Scanning…" : "Scan now"}
-            </button>
-            <label>
-              Auto-scan
-              <select
-                aria-label="Auto-scan"
-                value={interval}
-                onChange={(e) => {
-                  localStorage.setItem("scanMinutes", e.target.value);
-                  setIntervalMinutes(Number(e.target.value));
-                }}
+          api.IN_APP ? (
+            <div className="scan-controls">
+              <button
+                className="btn"
+                disabled={scanning}
+                title={
+                  scan
+                    ? "Last scan " +
+                      new Date(scan.scanned_at * 1000).toLocaleTimeString() +
+                      " · Ctrl+R"
+                    : "Ctrl+R"
+                }
+                onClick={refresh}
               >
-                <option value="0">Off</option>
-                {[1, 5, 15, 30].map((n) => (
-                  <option key={n} value={n}>
-                    {n} min
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
+                <Icon name="refresh" />
+                {scanning ? "Scanning…" : "Scan now"}
+              </button>
+              <label>
+                Auto-scan
+                <select
+                  aria-label="Auto-scan"
+                  value={interval}
+                  onChange={(e) => {
+                    localStorage.setItem("scanMinutes", e.target.value);
+                    setIntervalMinutes(Number(e.target.value));
+                  }}
+                >
+                  <option value="0">Off</option>
+                  {[1, 5, 15, 30].map((n) => (
+                    <option key={n} value={n}>
+                      {n} min
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          ) : (
+            <a
+              className="demo-source"
+              href="https://github.com/nishant-ng-bit/AppsManager"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on GitHub ↗
+            </a>
+          )
         }
       />
       <main className="main">
@@ -237,6 +250,7 @@ export function App() {
       </main>
       {selection && (
         <DetailPanel
+          inventory={installed}
           item={selection.item}
           initial={selection.action}
           onClose={() => setSelection(undefined)}

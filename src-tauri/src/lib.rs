@@ -85,7 +85,11 @@ impl App {
                 }
             })
             .collect();
-        items.retain(|i| i.name != "apps-manager" && i.name != "AppsManager.desktop");
+        items.retain(|i| {
+            !(i.backend == BackendId::Apt
+                && matches!(i.name.as_str(), "apps-manager" | "appsmanager"))
+                && i.name != "AppsManager.desktop"
+        });
         let mut seen = std::collections::HashSet::new();
         items.retain(|i| seen.insert(i.id.clone()));
         self.invalidate_previews();
@@ -516,46 +520,6 @@ fn refresh_sources(app: tauri::State<'_, App>) -> IpcResult<()> {
     }
 }
 
-/// Only rebuild the source tree this binary was built from. No paths or commands from IPC.
-#[tauri::command(async)]
-fn rebuild(app_handle: tauri::AppHandle, app: tauri::State<'_, App>) -> IpcResult<()> {
-    let _guard = app
-        .operation
-        .try_lock()
-        .ok_or("Wait for the current operation to finish.")?;
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .unwrap();
-    let out = std::process::Command::new("/bin/bash")
-        .current_dir(root)
-        .arg("scripts/install.sh")
-        .output()
-        .map_err(|e| e.to_string())?;
-    if !out.status.success() {
-        let log = format!(
-            "{}{}",
-            String::from_utf8_lossy(&out.stdout),
-            String::from_utf8_lossy(&out.stderr)
-        );
-        return Err(log
-            .lines()
-            .rev()
-            .take(8)
-            .collect::<Vec<_>>()
-            .into_iter()
-            .rev()
-            .collect::<Vec<_>>()
-            .join("\n"));
-    }
-    let home = std::env::var("HOME").map_err(|e| e.to_string())?;
-    std::process::Command::new(format!("{home}/.local/bin/appsmanager"))
-        .spawn()
-        .map_err(|e| e.to_string())?;
-    app_handle.exit(0);
-    Ok(())
-}
-
-/// Start the application.
 pub fn run() {
     tauri::Builder::default()
         .manage(App::new())
@@ -568,7 +532,6 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             scan,
-            rebuild,
             choose_installer,
             refresh_sources,
             install_file,

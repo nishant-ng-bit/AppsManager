@@ -13,6 +13,7 @@ use crate::model::{
 
 pub mod apt;
 pub mod dev;
+pub mod flatpak;
 pub mod installer;
 pub mod local;
 pub mod snap;
@@ -101,6 +102,7 @@ impl Registry {
         let all: Vec<Box<dyn PackageBackend>> = vec![
             Box::new(apt::Apt::new()),
             Box::new(local::Local),
+            Box::new(flatpak::Flatpak),
             Box::new(snap::Snap::new()),
             Box::new(dev::DevPackages::new()),
             Box::new(systemd::Systemd::new()),

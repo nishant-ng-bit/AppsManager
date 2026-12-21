@@ -1,9 +1,12 @@
 import { defineConfig } from "vite";
+import { version } from "./package.json";
 import react from "@vitejs/plugin-react";
 
 // Tauri serves the frontend from a fixed port and needs the dev server to fail loudly
 // rather than silently hop to another one, or the window loads nothing.
 export default defineConfig({
+  base: "./",
+  define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [react()],
   clearScreen: false,
   server: {

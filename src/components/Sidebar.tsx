@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { rebuild } from "../lib/api";
+import { type ReactNode } from "react";
+import { IN_APP } from "../lib/api";
 import "./Sidebar.css";
 
 const sections = [
@@ -20,27 +20,13 @@ export function Sidebar({
   view,
   onView,
   count,
-  busy,
   scanControls,
 }: {
   view: View;
   onView: (v: View) => void;
   count: number;
-  busy: boolean;
   scanControls: ReactNode;
 }) {
-  const [building, setBuilding] = useState(false);
-  const [error, setError] = useState("");
-  async function update() {
-    setBuilding(true);
-    setError("");
-    try {
-      await rebuild();
-    } catch (e) {
-      setError(String(e));
-      setBuilding(false);
-    }
-  }
   return (
     <nav className="sidebar" aria-label="Sections">
       <div className="sidebar-brand">
@@ -51,12 +37,15 @@ export function Sidebar({
         </span>
         AppsManager
       </div>
+      {!IN_APP && <span className="demo-tag">Read-only preview</span>}
       <ul className="sidebar-nav">
         {sections.map(([id, label, path]) => (
           <li key={id}>
             {id === "services" && <div className="nav-label">Tools</div>}
             <button
               className="sidebar-item"
+              aria-label={label}
+              title={label}
               aria-current={view === id ? "page" : undefined}
               onClick={() => onView(id)}
             >
@@ -73,7 +62,7 @@ export function Sidebar({
               >
                 <path d={path} />
               </svg>
-              {label}
+              <span>{label}</span>
               {id === "updates" && count > 0 && (
                 <span className="sidebar-badge">{count}</span>
               )}
@@ -83,37 +72,8 @@ export function Sidebar({
       </ul>
       <div className="build">
         {scanControls}
-        <button
-          className="btn"
-          disabled={busy || building}
-          onClick={update}
-          title="Build your saved code and restart AppsManager"
-        >
-          Update AppsManager
-        </button>
-        <small>v0.4.0</small>
+        <small>v{__APP_VERSION__}</small>
       </div>
-      {(building || error) && (
-        <div className="sheet-backdrop" role="dialog" aria-modal="true">
-          <div className="sheet">
-            <header className="sheet-header">
-              <h2>{building ? "Updating AppsManager…" : "Update failed"}</h2>
-            </header>
-            <div className="sheet-body selectable">
-              {building
-                ? "Building your saved changes. This window will restart automatically."
-                : error}
-            </div>
-            {!building && (
-              <footer className="sheet-footer">
-                <button className="btn" onClick={() => setError("")}>
-                  Close
-                </button>
-              </footer>
-            )}
-          </div>
-        </div>
-      )}
     </nav>
   );
 }

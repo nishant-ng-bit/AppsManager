@@ -13,6 +13,14 @@ import {
   type InstallFile,
   type SelectItem,
 } from "../lib/items";
+import { IN_APP } from "../lib/api";
+import { AppStorage } from "../components/AppStorage";
+import {
+  sourceKey,
+  sources,
+  summarize,
+  type SourceKey,
+} from "../lib/inventory";
 import { formatBytes, formatRelative } from "../lib/format";
 import { AppIcon } from "../components/AppIcon";
 import { Icon, Search } from "../components/Controls";
@@ -39,21 +47,20 @@ export function MyAppsView({
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const [sort, setSort] = useState("name");
+  const [origin, setOrigin] = useState<SourceKey | null>(null);
   const available = new Map(updates?.map((u) => [u.item_id, u]));
   const apps = items.filter((i) => i.is_application);
   const broken = apps.filter((i) => i.safety.headline === "Broken shortcut");
-  const names = new Set<string>();
-  const duplicates = new Set<string>();
-  for (const i of apps) {
-    const name = display(i);
-    if (names.has(name)) duplicates.add(name);
-    names.add(name);
-  }
+  const summary = summarize(apps);
+  const active = origin && summary.groups.has(origin) ? origin : null;
   const rows = apps
     .filter((i) => {
+      if (active && sourceKey(i) !== active) return false;
       if (!matches(i, query)) return false;
       if (!query.trim() && !filter && broken.includes(i)) return false;
       switch (filter) {
+        case "repeated":
+          return summary.repeated(i);
         case "broken":
           return broken.includes(i);
         case "remove":
@@ -85,20 +92,33 @@ export function MyAppsView({
       );
     });
   return (
-    <div className="view">
+    <div className="view my-apps">
       <header className="view-header">
         <h1 className="view-title">
           My apps <span className="amount">{rows.length}</span>
         </h1>
-        <button
-          className="btn btn-primary"
-          title="Choose a .deb or AppImage"
-          onClick={() => install()}
-        >
-          <Icon name="plus" />
-          Install file
-        </button>
+        {IN_APP ? (
+          <button
+            className="btn btn-primary"
+            title="Choose a .deb or AppImage"
+            onClick={() => install()}
+          >
+            <Icon name="plus" />
+            Install file
+          </button>
+        ) : (
+          <a
+            className="btn btn-primary"
+            href="https://github.com/nishant-ng-bit/AppsManager/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="update" />
+            Download
+          </a>
+        )}
       </header>
+      <AppStorage summary={summary} active={active} select={setOrigin} />
       <div className="filters">
         <Search label="Search apps" value={query} onChange={setQuery} />
         <select
@@ -110,6 +130,7 @@ export function MyAppsView({
           <option value="">My apps</option>
           <option value="remove">Can uninstall</option>
           <option value="updates">Has update</option>
+          <option value="repeated">Same name</option>
           <option value="images">AppImages</option>
           <option value="shortcuts">Shortcuts</option>
           {broken.length > 0 && (
@@ -136,13 +157,14 @@ export function MyAppsView({
           <option value="used">Last activity</option>
         </select>
       </div>
-      <div className="view-body" key={query + filter + sort}>
+      <div className="view-body" key={query + filter + sort + active}>
         {rows.length === 0 ? (
           <div className="empty">
             <h2 className="empty-title">No matches</h2>
             <button
               className="btn"
               onClick={() => {
+                setOrigin(null);
                 setFilter("");
                 setQuery("");
               }}
@@ -152,49 +174,73 @@ export function MyAppsView({
           </div>
         ) : (
           <div className="inventory">
+            <div className="app-columns" aria-hidden="true">
+              <span>Application</span>
+              <span>Source</span>
+              <span className="app-activity">Last activity</span>
+              <span>Size</span>
+            </div>
             {rows.map((i) => {
               const name = display(i);
               const update = available.get(i.id);
-              const tag = duplicates.has(name)
-                ? i.name
-                : shortcut(i) || portable(i)
-                  ? source(i)
-                  : i.is_enabled === false
-                    ? "Disabled"
-                    : null;
+              const kind = sourceKey(i);
+              const label = kind === "other" ? source(i) : sources[kind].label;
+              const info = [
+                i.version,
+                i.backend === "flatpak"
+                  ? i.id.slice("flatpak:".length).split("/")[0]
+                  : null,
+                summary.repeated(i) ? i.name : null,
+                i.is_enabled === false ? "Disabled" : null,
+              ]
+                .filter(Boolean)
+                .join(" · ");
               return (
                 <div key={i.id} className="entry">
                   <button
                     className="entry-open"
-                    aria-label={name}
+                    aria-label={name + " · " + source(i)}
                     onClick={() => onSelect(i)}
                   >
                     <AppIcon icon={i.icon} name={name} size={34} />
-                    <span className="entry-title truncate" title={name}>
-                      {name}
-                    </span>
-                    {tag && (
-                      <span className="tag truncate" title={tag}>
-                        {tag}
+                    <span className="app-heading">
+                      <span className="entry-title truncate" title={name}>
+                        {name}
                       </span>
-                    )}
+                      <small
+                        data-source={label + (info ? " · " : "")}
+                        className="truncate"
+                        title={info}
+                      >
+                        {info}
+                      </small>
+                    </span>
+                    <span className="app-source truncate" title={source(i)}>
+                      <span
+                        className="source-dot"
+                        style={{ background: sources[kind].color }}
+                      />
+                      {label}
+                    </span>
+                    <span className="app-activity truncate">
+                      {i.usage.last_used
+                        ? formatRelative(i.usage.last_used)
+                        : "—"}
+                    </span>
                     <span className="entry-value">
-                      {sort === "used"
-                        ? i.usage.last_used
-                          ? formatRelative(i.usage.last_used)
-                          : "—"
-                        : formatBytes(i.size_bytes)}
+                      {formatBytes(i.size_bytes)}
                     </span>
                   </button>
-                  {update && canUpdate(i, update) && (
+                  {update && canUpdate(i, update) ? (
                     <button
-                      className="btn small-link"
-                      onClick={() => onSelect(i, "update")}
+                      className="btn icon-btn has-update"
+                      title={"Update available for " + name}
+                      aria-label={"Update available for " + name}
+                      onClick={() => onSelect(i, IN_APP ? "update" : undefined)}
                     >
-                      Update
+                      <Icon name="update" />
                     </button>
-                  )}
-                  {removable(i) ? (
+                  ) : IN_APP && removable(i) ? (
                     <button
                       className="btn icon-btn trash"
                       title={removalLabel(i)}
@@ -203,13 +249,15 @@ export function MyAppsView({
                     >
                       <Icon name="trash" />
                     </button>
-                  ) : (
+                  ) : !removable(i) ? (
                     <span
                       className="entry-lock"
                       title={locked(i) ? "Protected" : "Managed elsewhere"}
                     >
                       <Icon name="lock" size={15} />
                     </span>
+                  ) : (
+                    <span className="entry-lock" />
                   )}
                   <button
                     className="btn icon-btn"
