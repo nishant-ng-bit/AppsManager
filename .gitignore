@@ -1,0 +1,20 @@
+# Rust
+/target
+# Node
+node_modules/
+dist/
+# Generated from the local machine by `cargo run -p appsmanager-core --example dump`;
+# it contains this machine's package list, so it is never committed.
+public/fixture.json
+# Tauri codegen
+src-tauri/gen/
+# Python leftovers from the superseded prototype
+__pycache__/
+*.pyc
+# Retired experiments may exist alongside the desktop checkout.
+/appsmanager/
+/frontend/
+/tests/test_*.py
+.env
+.env.*
+*.log

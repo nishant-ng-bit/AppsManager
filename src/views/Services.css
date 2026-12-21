@@ -1,0 +1,62 @@
+.entry.service {
+  min-height: 53px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 53px;
+}
+.service-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--link);
+  background: var(--accent-quiet);
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 78px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.state::before {
+  content: "";
+  height: 7px;
+  width: 7px;
+  background: var(--text-tertiary);
+  border-radius: 50%;
+}
+.state.on {
+  color: var(--tier-safe-text);
+}
+.state.on::before {
+  background: var(--tier-safe);
+}
+.service > svg {
+  color: var(--text-tertiary);
+  flex: none;
+}
+@media (max-width: 940px) {
+  .entry.service {
+    gap: 10px;
+  }
+  .service .tag {
+    max-width: 85px;
+  }
+}
+.docker-off {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: var(--accent-quiet);
+}
+.docker-off .btn {
+  height: 32px;
+  font-size: 13px;
+}

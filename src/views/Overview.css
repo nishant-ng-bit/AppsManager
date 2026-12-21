@@ -1,0 +1,187 @@
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--s-4);
+  align-items: stretch;
+}
+
+@media (max-width: 1080px) {
+  .overview-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .headline {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Headline -----------------------------------------------------------
+ * One large number per view, and this is it. The size difference between this and
+ * everything around it is what establishes the hierarchy — no colour or border needed.
+ */
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5);
+}
+
+.headline-value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.headline-detail {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  max-width: 40ch;
+}
+
+/* Breakdown of the headline figure by cause. Fills the panel with something load-bearing
+ * rather than padding, and answers the obvious follow-up question — "4 GB of what?" */
+.kind-list {
+  list-style: none;
+  margin-top: auto;
+  padding-top: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  font-size: var(--text-xs);
+}
+
+.kind-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.5rem 4.5rem;
+  align-items: baseline;
+  gap: var(--s-2);
+  color: var(--text-secondary);
+}
+
+.kind-list li > :nth-child(2),
+.kind-list li > :nth-child(3) {
+  text-align: right;
+}
+
+.panel-content {
+  padding: 0 var(--s-5) var(--s-5);
+}
+
+/* ---- Sources ------------------------------------------------------------ */
+.source-list {
+  list-style: none;
+  padding: 0 var(--s-5) var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+}
+
+.source-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.source-problem {
+  font-size: var(--text-xs);
+  color: var(--tier-risky-text);
+  white-space: nowrap;
+}
+
+.text-primary {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---- Safety bars -------------------------------------------------------- */
+.tier-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: 0 var(--s-5) var(--s-5);
+}
+
+.tier-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.tier-bar-track {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.tier-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.fill-protected {
+  background: var(--tier-protected);
+}
+.fill-risky {
+  background: var(--tier-risky);
+}
+.fill-safe {
+  background: var(--tier-safe);
+}
+
+.tier-bar-note {
+  margin-top: var(--s-2);
+  font-size: var(--text-xs);
+}
+
+/* ---- Reclaimable list --------------------------------------------------- */
+.reclaim-list {
+  margin-top: var(--s-4);
+}
+
+.reclaim-rows {
+  list-style: none;
+  padding: 0 var(--s-2) var(--s-2);
+}
+
+.reclaim-row {
+  display: grid;
+  /* Name, then reason, then size — the reason column absorbs the slack because it is the
+   * one that can be truncated without losing the point. */
+  grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 5.5rem;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.reclaim-row:hover {
+  background: var(--surface-hover);
+}
+
+.reclaim-name {
+  font-weight: var(--weight-medium);
+}
+
+.reclaim-reason {
+  font-size: var(--text-xs);
+}
+
+.reclaim-size {
+  text-align: right;
+}

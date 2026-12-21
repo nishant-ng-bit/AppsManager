@@ -1,0 +1,221 @@
+:root[data-theme] {
+  --surface-low: var(--surface);
+  --border-subtle: var(--border);
+  --sidebar-w: 218px;
+  --accent: #515dcc;
+  --accent-hover: #434eb9;
+  --accent-quiet: #788bff21;
+  --link: #adb8ff;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --radius: 9px;
+  --radius-sm: 6px;
+  --text-tertiary: #9599a8;
+  --text-secondary: #b3b6c2;
+  --bg: #111216;
+  --surface: #1a1b21;
+  --surface-hover: #23252f;
+}
+:root[data-theme="light"] {
+  --bg: #f6f7fb;
+  --surface: #fff;
+  --link: #4655bf;
+  --text-secondary: #566079;
+  --text-tertiary: #657089;
+  --border: #e2e5ed;
+  --surface-hover: #f4f6ff;
+}
+.app {
+  grid-template-rows: minmax(0, 1fr);
+}
+.main {
+  min-height: 0;
+  position: relative;
+}
+.view {
+  width: 100%;
+  max-width: 1220px;
+  align-self: center;
+}
+.view-header {
+  padding-top: 28px;
+  align-items: center;
+}
+.view-title {
+  font-size: 27px;
+  letter-spacing: -0.035em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.amount {
+  letter-spacing: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--border);
+  padding: 4px 9px;
+  border-radius: 99px;
+}
+.filters {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filters .search {
+  min-width: 140px;
+}
+.lookup {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.lookup svg {
+  position: absolute;
+  left: 13px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+.lookup input.search {
+  padding-left: 39px;
+  width: 100%;
+}
+.search,
+.select,
+.btn {
+  height: 37px;
+}
+.search::placeholder {
+  color: var(--text-tertiary);
+}
+.select {
+  padding-inline: 12px;
+  font-size: 13px;
+}
+.btn.icon-btn {
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  background: none;
+  color: var(--text-tertiary);
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+.btn.icon-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: var(--border);
+  border-color: transparent;
+}
+.icon-btn.trash:hover:not(:disabled) {
+  background: var(--tier-protected-bg);
+  color: var(--tier-protected-text);
+}
+.entry-lock {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+summary {
+  cursor: pointer;
+  padding: 7px 0;
+}
+.more,
+.problem {
+  border-block: 1px solid var(--border);
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+}
+.more > summary,
+.problem > summary {
+  font-weight: 500;
+}
+.problem {
+  margin-bottom: 14px;
+}
+.scan-issues {
+  color: var(--tier-risky-text);
+  padding: 2px 12px;
+  max-height: 25%;
+  overflow: auto;
+  flex: none;
+}
+.tabs {
+  display: flex;
+  gap: 20px;
+  margin: 0 var(--s-8) 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  padding: 6px 1px 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.tab[aria-pressed="true"] {
+  color: var(--link);
+  border-color: var(--link);
+}
+.tab:hover {
+  color: var(--text-primary);
+}
+.toast {
+  position: absolute;
+  bottom: 22px;
+  align-self: center;
+  background: var(--text-primary);
+  color: var(--bg);
+  border-radius: 12px;
+  padding: 12px 20px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  box-shadow: 0 3px 20px #0002;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.app-icon-wrapper {
+  background: transparent;
+  box-shadow: none;
+}
+.spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-quiet);
+  border-top-color: var(--accent);
+  animation: spin 1s infinite linear;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1000px) {
+  :root[data-theme] {
+    --sidebar-w: 196px;
+    --s-8: 18px;
+    --row-cols: minmax(0, 1fr) 7rem 6rem 5rem;
+  }
+  .view-header {
+    padding-top: 20px;
+  }
+  .select {
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 580px) {
+  .view-header {
+    padding-block: 15px;
+  }
+  .filters {
+    padding-bottom: 12px;
+  }
+}

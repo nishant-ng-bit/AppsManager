@@ -1,0 +1,105 @@
+/* Shared compact inventory for apps, services and developer tools. */
+.inventory {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.entry,
+.entry-open {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  min-width: 0;
+}
+.entry {
+  width: 100%;
+  min-height: 61px;
+  padding: 0 14px 0 19px;
+  gap: 7px;
+  transition: background 0.12s;
+}
+.entry + .entry,
+.tool + .tool {
+  border-top: 1px solid var(--border);
+}
+.entry:hover,
+.entry:focus-within {
+  background: var(--surface-hover);
+}
+.entry-open {
+  flex: 1;
+  align-self: stretch;
+  padding-right: 15px;
+  cursor: pointer;
+}
+button.entry {
+  cursor: pointer;
+  gap: 14px;
+  padding-right: 20px;
+}
+.inventory button:focus-visible {
+  outline-offset: -3px;
+}
+.entry-title {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  min-width: 60px;
+}
+.tag,
+.entry-value,
+.action-link {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg);
+  font-size: 11.5px;
+  max-width: 25%;
+  flex-shrink: 0;
+}
+.entry-value {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 43%;
+}
+.entry .small-link,
+.action-link {
+  color: var(--link);
+  font-weight: 500;
+}
+.entry .small-link {
+  font-size: 13px;
+  height: 29px;
+  border: 0;
+  background: var(--accent-quiet);
+}
+@media (max-width: 920px) {
+  .entry {
+    gap: 3px;
+    padding-inline: 12px;
+  }
+  .entry-open {
+    gap: 9px;
+    padding-right: 6px;
+  }
+  .entry-title {
+    font-size: 14px;
+  }
+}
+.btn.broken-link {
+  margin-top: 15px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,191 @@
+dialog {
+  color: var(--text-primary);
+  border: 0;
+  background: none;
+  padding: 0;
+  overflow: visible;
+  max-width: 100%;
+  max-height: 100%;
+}
+dialog::backdrop {
+  background: rgba(9, 13, 27, 0.36);
+}
+.drawer {
+  width: min(410px, 100%);
+  height: 100%;
+  margin: 0 0 0 auto;
+}
+.pop {
+  margin: auto;
+  width: min(460px, 94vw);
+}
+.pop .sheet {
+  max-height: 92vh;
+  background: var(--surface);
+  box-shadow: 0 10px 55px #0002;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.pop .sheet-body {
+  display: block;
+}
+.pop .sheet-body > * + * {
+  margin-top: 14px;
+}
+.pop .sheet-body details {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.pop .sheet-body summary {
+  font-size: 13px;
+}
+.pop .sheet-footer {
+  border: 0;
+  padding-top: 4px;
+}
+.extra-option,
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.extra-option {
+  font-size: 13px;
+  cursor: pointer;
+}
+.extra-option input {
+  accent-color: var(--accent);
+}
+.file,
+.file-list {
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 9px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.file svg,
+.notice svg {
+  flex-shrink: 0;
+  color: var(--link);
+}
+.file-list p + p {
+  margin-top: 7px;
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: -10px 0 45px #0002;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 22px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.detail-heading {
+  min-width: 0;
+  flex: 1;
+}
+.detail-heading h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.detail-heading span {
+  font-size: 13px;
+}
+.detail-header .service-icon {
+  width: 44px;
+  height: 44px;
+}
+.detail-body {
+  padding: 22px 24px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.detail-body > * + * {
+  margin-top: 18px;
+}
+.detail-body > button,
+.detail-footer button {
+  width: 100%;
+}
+.detail-footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 24px;
+}
+.notice {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.switches > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+}
+.switches > div + div {
+  border-top: 1px solid var(--border);
+}
+.switch {
+  width: 40px;
+  height: 24px;
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  background: #868b98;
+  padding: 3px;
+}
+.switch span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.15s;
+}
+.switch[aria-checked="true"] {
+  background: var(--accent);
+}
+.switch[aria-checked="true"] span {
+  transform: translateX(16px);
+}
+.facts {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 10px;
+}
+.facts:empty {
+  display: none;
+}
+.facts dt {
+  color: var(--text-secondary);
+}
+.facts dd {
+  text-align: right;
+  user-select: text;
+}
+.detail .more > div {
+  color: var(--text-secondary);
+  font-size: 13px;
+  padding-block: 8px;
+}
+.detail .more > div > * + * {
+  margin-top: 9px;
+}
+.pop .sheet-body > code {
+  display: block;
+}

@@ -1,0 +1,28 @@
+.tool summary {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 20px;
+}
+.tool summary::-webkit-details-marker {
+  display: none;
+}
+.tool summary:hover {
+  background: var(--surface-hover);
+}
+.tool-symbol {
+  font: bold 14px var(--font-mono);
+  color: var(--link);
+}
+.tool[open] svg {
+  transform: rotate(90deg);
+}
+.tool-info {
+  padding: 0 20px 16px 60px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.tool-info > * {
+  margin-top: 6px;
+}

@@ -1,0 +1,162 @@
+/*
+ * Design tokens.
+ *
+ * Plain CSS custom properties rather than Tailwind. The previous attempt used Tailwind and
+ * the result was styling spread across hundreds of inline class strings, which is how it
+ * drifted into gradients and glow — there was no single place where the visual language
+ * was stated. Here there is exactly one, and a component cannot invent a colour without
+ * adding it to this file first.
+ *
+ * The palette is near-monochrome on purpose. One accent, three semantic hues for the
+ * safety tiers, and nothing else. Colour carries meaning; it is not decoration.
+ */
+
+:root {
+  /* ---- Neutral ramp -----------------------------------------------------
+   * Very slightly warm rather than pure grey — pure neutrals read as clinical on an
+   * OLED-ish display, and the warmth is what makes a dark UI feel considered rather
+   * than merely dark. Steps are perceptually even, not linear in hex.
+   */
+  --n-0: #ffffff;
+  --n-50: #fafafa;
+  --n-100: #f4f4f3;
+  --n-200: #e8e8e6;
+  --n-300: #d4d4d1;
+  --n-400: #a1a1a0;
+  --n-500: #737372;
+  --n-600: #525251;
+  --n-700: #3a3a39;
+  --n-800: #262626;
+  --n-850: #1e1e1f;
+  --n-900: #171719;
+  --n-950: #101012;
+
+  /* ---- Accent -----------------------------------------------------------
+   * A single muted indigo. Used for the active nav item, focus rings, and primary
+   * actions. Deliberately desaturated: a saturated brand blue at this size reads as
+   * a web app, not a system tool.
+   */
+  --accent: #5e81f4;
+  --accent-hover: #7391f6;
+  --accent-quiet: #5e81f41f;
+
+  /* ---- Safety tiers -----------------------------------------------------
+   * The only other colour in the app. Muted so that a list of two thousand rows does
+   * not turn into a traffic light, but distinct enough to scan.
+   */
+  --tier-protected: #c9736b;
+  --tier-risky: #d9a15a;
+  --tier-safe: #6aa87a;
+
+  /* ---- Type -------------------------------------------------------------
+   * Inter where the system has it, otherwise the platform UI font. No web fonts: an
+   * offline system utility should not wait on a network request to render text.
+   */
+  --font-sans: Inter, "Ubuntu Sans", "Adwaita Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Ubuntu Sans Mono", "Adwaita Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* A restrained scale. Six sizes is enough for five views, and the restraint is what
+   * produces hierarchy — every extra size dilutes it. */
+  --text-xs: 0.6875rem;   /* 11px — metadata, column headers */
+  --text-sm: 0.8125rem;   /* 13px — body default, table rows */
+  --text-base: 0.9375rem; /* 15px — emphasised body */
+  --text-lg: 1.125rem;    /* 18px — panel titles */
+  --text-xl: 1.5rem;      /* 24px — view titles */
+  --text-2xl: 2rem;       /* 32px — the single headline number per view */
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---- Space ------------------------------------------------------------
+   * 4px base. Named by step rather than by use so the scale stays honest. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+
+  --radius-sm: 4px;
+  --radius: 7px;
+  --radius-lg: 11px;
+
+  /* ---- Motion -----------------------------------------------------------
+   * Short and unshowy. Anything longer than 160ms on a list interaction feels like
+   * the app is thinking rather than responding. */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration: 140ms;
+
+  /* Sidebar width is referenced by both the nav and the content offset. */
+  --sidebar-w: 232px;
+  --header-h: 52px;
+}
+
+/*
+ * Semantic layer.
+ *
+ * Components reference only these names, never the ramp above. That indirection is what
+ * makes light mode a 20-line override instead of an audit of every component, and it means
+ * a question like "what colour is a secondary label" has one answer rather than several.
+ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: var(--n-950);
+  /* Panels sit one step above the page, and controls one step above panels. Three
+   * elevations is the whole system — no shadows are used to imply depth, because a flat
+   * surface with a considered border reads as more expensive than a drop shadow. */
+  --surface: var(--n-900);
+  --surface-raised: var(--n-850);
+  --surface-hover: var(--n-800);
+  --surface-active: var(--n-700);
+
+  --border: #ffffff14;
+  --border-strong: #ffffff24;
+
+  --text-primary: var(--n-100);
+  --text-secondary: var(--n-400);
+  --text-tertiary: var(--n-500);
+  /* Text on top of the accent. */
+  --text-on-accent: var(--n-0);
+
+  /* Tier text needs to be lighter than the base hue to hold contrast on a dark
+   * background; the base hues are tuned for the tinted chip backgrounds. */
+  --tier-protected-text: #e39a92;
+  --tier-risky-text: #e8b877;
+  --tier-safe-text: #86c199;
+  --tier-protected-bg: #c9736b1c;
+  --tier-risky-bg: #d9a15a1c;
+  --tier-safe-bg: #6aa87a1c;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: var(--n-100);
+  --surface: var(--n-0);
+  --surface-raised: var(--n-50);
+  --surface-hover: var(--n-100);
+  --surface-active: var(--n-200);
+
+  --border: #00000014;
+  --border-strong: #00000022;
+
+  --text-primary: var(--n-900);
+  --text-secondary: var(--n-500);
+  --text-tertiary: var(--n-400);
+  --text-on-accent: var(--n-0);
+
+  /* Darker than the base hues, for contrast against white rather than against black. */
+  --tier-protected-text: #a8483f;
+  --tier-risky-text: #96682c;
+  --tier-safe-text: #3f7551;
+  --tier-protected-bg: #c9736b1f;
+  --tier-risky-bg: #d9a15a26;
+  --tier-safe-bg: #6aa87a1f;
+}

@@ -1,0 +1,114 @@
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-8);
+  /* A plain scrim, no blur. Backdrop blur in WebKitGTK is expensive and, at this size,
+   * adds nothing a dimmed background does not already do. */
+  background: #00000080;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: min(640px, 100%);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.sheet-header {
+  padding: var(--s-5) var(--s-5) var(--s-3);
+  flex-shrink: 0;
+}
+
+.sheet-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--s-5) var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.sheet-lead {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+/* The blocked message is the one place in the app where a tier colour is used at body-text
+ * size, because it is the one message the user must not skim past. */
+.sheet-blocked {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--tier-protected);
+  border-radius: var(--radius);
+  background: var(--tier-protected-bg);
+  color: var(--tier-protected-text);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.sheet-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  list-style: none;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.sheet-command {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: var(--text-xs);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.sheet-raw summary {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+.sheet-raw pre {
+  margin-top: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.sheet-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}

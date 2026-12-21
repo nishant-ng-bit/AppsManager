@@ -1,0 +1,13 @@
+.source-note {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 10px 0 18px;
+}
+.group-label {
+  font-size: 16px;
+  margin: 26px 0 12px;
+}
+.no-updates {
+  font-size: 16px;
+  font-weight: 500;
+}
