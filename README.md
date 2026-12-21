@@ -25,7 +25,7 @@ This is a source release for Ubuntu. Use a test machine for installation, remova
 With Node.js 22, npm and a current stable Rust toolchain installed, install the build dependencies and start the development window.
 
 ```sh
-sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev librsvg2-dev desktop-file-utils
+sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev librsvg2-dev desktop-file-utils pkexec
 npm ci
 npm run app
 ```
