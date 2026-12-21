@@ -1,0 +1,33 @@
+name: Package detection or compatibility
+description: An app is missing, listed twice or shown under the wrong source.
+body:
+  - type: markdown
+    attributes:
+      value: Please share only the relevant public package name. Keep full scans, user names and private paths off GitHub.
+  - type: input
+    id: versions
+    attributes:
+      label: AppsManager and Ubuntu versions
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you install the app from?
+      options:
+        - Ubuntu or a .deb file
+        - Snap
+        - Flatpak
+        - AppImage
+        - Local launcher
+        - Developer tool
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Which entry did you expect and what did AppsManager show?
+      description: If applicable, mention whether it is a per-user or system installation.
+    validations:
+      required: true

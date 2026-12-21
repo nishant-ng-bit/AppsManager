@@ -32,6 +32,11 @@ jobs:
         run: npm run test:ui
 
   ubuntu:
+    name: Ubuntu 24.04 / ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [tests, package]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -47,14 +52,18 @@ jobs:
       - run: npm run build
       - name: Verify Flatpak CLI compatibility
         run: flatpak list --app --columns=application,arch,branch,origin,version,runtime,size,name,installation
-      - run: cargo test --locked --workspace --release
-      - run: cargo build --locked --release -p appsmanager --features custom-protocol
+      - if: matrix.check == 'tests'
+        run: cargo test --locked --workspace
+      - if: matrix.check == 'package'
+        run: cargo build --locked --release -p appsmanager --features custom-protocol
       - name: Assemble and validate the Ubuntu package
+        if: matrix.check == 'package'
         run: |
           ./scripts/package-deb.sh
           sudo apt-get install -y ./package/*.deb
           /usr/bin/appsmanager --version
       - name: Open the packaged app on a virtual desktop
+        if: matrix.check == 'package'
         run: |
           xvfb-run -a dbus-run-session -- bash -eu -c '
             /usr/bin/appsmanager &
@@ -66,6 +75,7 @@ jobs:
             pgrep -u "$(id -u)" -f "/WebKitWebProcess"
           '
       - uses: actions/upload-artifact@v7
+        if: matrix.check == 'package'
         with:
           name: appsmanager-ubuntu-amd64
           path: |
