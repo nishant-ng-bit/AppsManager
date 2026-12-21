@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AppsManager">
+  <rect width="512" height="512" rx="112" fill="#171719"/>
+  <g fill="none" stroke="#fafafa" stroke-width="45" stroke-linecap="round">
+    <path d="M150 174h212"/>
+    <path stroke="#5e81f4" d="M181 256h150"/>
+    <path d="M212 338h88"/>
+  </g>
+</svg>
