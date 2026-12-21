@@ -182,3 +182,37 @@ button.entry {
     padding-inline: 61px 82px;
   }
 }
+
+.examples {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  margin: -6px var(--s-8) 15px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.examples a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: none;
+}
+.examples a:hover {
+  text-decoration: underline;
+}
+.examples .feedback-link {
+  margin-left: auto;
+}
+@media (max-width: 799px) {
+  .examples {
+    gap: 0 12px;
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .examples span {
+    display: none;
+  }
+}

@@ -15,9 +15,11 @@ See where your Ubuntu apps came from, how much space they report using and what 
 
 The [browser demo](https://nishant-ng-bit.github.io/AppsManager/) uses fictional data. It cannot scan your computer or change packages.
 
-- Set the **My apps** filter to **Same name**. Compare the two copies of **Notes** and their installation sources.
-- Reset the filter and select **Flatpak** under the size bar. Open **Canvas** to check the installation scope and runtime.
-- Choose **All sources** and reset the filter. Open **Archive Manager → Uses → libui → Needed by** to see which apps share a library.
+- [Compare the two copies of Notes](https://nishant-ng-bit.github.io/AppsManager/?try=compare). Which one is the AppImage?
+- Select **All apps**, then **Flatpak** under the size bar. Open **Canvas** to check the installation scope and runtime.
+- [Explore a shared library](https://nishant-ng-bit.github.io/AppsManager/?try=library). Select a package under **Needed by** to see its details.
+
+[Share one thing you found useful or confusing](https://github.com/nishant-ng-bit/AppsManager/issues/new?template=feedback.yml). Please use the sample data when describing what you tried.
 
 ## Install on Ubuntu
 

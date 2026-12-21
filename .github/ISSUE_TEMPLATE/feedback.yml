@@ -1,0 +1,25 @@
+name: Give first-use feedback
+description: Share what worked or where you got stuck in the demo or Ubuntu app.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. One sentence is enough. Please leave out personal details, screenshots of your installed apps, and logs. [Report a security issue privately](https://github.com/nishant-ng-bit/AppsManager/security/advisories/new).
+  - type: dropdown
+    id: experience
+    attributes:
+      label: What did you try?
+      options:
+        - Browser demo
+        - Ubuntu app
+        - Installation
+        - Both the demo and desktop app
+    validations:
+      required: true
+  - type: textarea
+    id: experience-notes
+    attributes:
+      label: What was useful or confusing?
+      placeholder: I could tell the two copies of Notes apart, but I wanted to see…
+    validations:
+      required: true

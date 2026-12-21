@@ -1,6 +1,6 @@
 // These sample records are the ONLY data source used in the public preview.
 // Never derive them from a local package scan.
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile, copyFile } from "node:fs/promises";
 
 const colors = [
   "#5363d6",
@@ -205,5 +205,32 @@ try {
   if (error.code !== "EEXIST" || destination !== "public") throw error;
   console.log(
     "Kept existing public/fixture.json. Move it aside to create sample data.",
+  );
+}
+
+// Publish only the reviewed sample screenshot and share metadata in the web build.
+if (destination === "demo-dist") {
+  const home = "https://nishant-ng-bit.github.io/AppsManager/";
+  const title = "AppsManager · Explore your Ubuntu apps";
+  const description =
+    "Compare apps from Ubuntu, Snap, Flatpak and AppImage and trace shared libraries. Try the read-only demo with sample data, no install needed.";
+  await copyFile("docs/preview.png", destination + "/preview.png");
+  const index = destination + "/index.html";
+  const html = await readFile(index, "utf8");
+  await writeFile(
+    index,
+    html.replace(
+      "<title>AppsManager</title>",
+      `<title>${title}</title>
+    <meta name="description" content="${description}" />
+    <link rel="canonical" href="${home}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:url" content="${home}" />
+    <meta property="og:image" content="${home}preview.png" />
+    <meta property="og:image:alt" content="AppsManager comparing source, size and version for fictional Ubuntu apps." />
+    <meta name="twitter:card" content="summary_large_image" />`,
+    ),
   );
 }

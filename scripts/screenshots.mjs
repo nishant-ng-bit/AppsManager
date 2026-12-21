@@ -98,6 +98,20 @@ try {
     await snap("dark");
     await page.setViewportSize({ width: 390, height: 844 });
     await snap("mobile");
+    const links = page.getByRole("navigation", { name: "Demo examples" });
+    assert.equal(
+      await links.getByText("Feedback ↗").getAttribute("href"),
+      "https://github.com/nishant-ng-bit/AppsManager/issues/new?template=feedback.yml",
+    );
+    await links.getByText("Compare copies").click();
+    await button("Notes · AppImage").waitFor();
+    assert.equal(await page.locator(".entry-open").count(), 2);
+    await snap("compare");
+    await links.getByText("All apps").click();
+    await button("Files · Ubuntu package").waitFor();
+    await links.getByText("Shared library").click();
+    await button("Needed by (3)").waitFor();
+    await press("Escape");
     for (const label of [
       "Updates",
       "Developer tools",
@@ -127,7 +141,9 @@ try {
       invoke: (...args) => window.mockInvoke(...args),
     };
   });
-  await page.reload();
+  await page.goto("http://app.test/?try=compare");
+  if (sample) await button("Files · Ubuntu package").waitFor();
+  assert.equal(await page.locator(".examples").count(), 0);
   await button("Install file").waitFor();
   await snap("desktop");
   const protectedApp = page

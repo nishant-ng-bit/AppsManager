@@ -37,6 +37,15 @@ export function App() {
     try {
       const result = await api.scan();
       setScan(result);
+      // Only published sample data can open an example on first load.
+      if (
+        import.meta.env.MODE === "demo" &&
+        id === 1 &&
+        new URLSearchParams(location.search).get("try") === "library"
+      ) {
+        const library = result.items.find((item) => item.id === "apt:libui");
+        if (library) setSelection({ item: library });
+      }
       setUpdates(null);
       setUpdateError("");
       void api

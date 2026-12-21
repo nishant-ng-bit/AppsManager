@@ -45,7 +45,12 @@ export function MyAppsView({
   updates: Update[] | null;
 }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("");
+  const [filter, setFilter] = useState(() =>
+    import.meta.env.MODE === "demo" &&
+    new URLSearchParams(location.search).get("try") === "compare"
+      ? "repeated"
+      : "",
+  );
   const [sort, setSort] = useState("name");
   const [origin, setOrigin] = useState<SourceKey | null>(null);
   const available = new Map(updates?.map((u) => [u.item_id, u]));
@@ -118,6 +123,23 @@ export function MyAppsView({
           </a>
         )}
       </header>
+      {import.meta.env.MODE === "demo" && (
+        <nav aria-label="Demo examples" className="examples">
+          <span>Try an example</span>
+          <a href={filter === "repeated" ? "./" : "?try=compare"}>
+            {filter === "repeated" ? "All apps" : "Compare copies"}
+          </a>
+          <a href="?try=library">Shared library</a>
+          <a
+            className="feedback-link"
+            href="https://github.com/nishant-ng-bit/AppsManager/issues/new?template=feedback.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Feedback ↗
+          </a>
+        </nav>
+      )}
       <AppStorage summary={summary} active={active} select={setOrigin} />
       <div className="filters">
         <Search label="Search apps" value={query} onChange={setQuery} />
